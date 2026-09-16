@@ -6,8 +6,18 @@
  * Return NULL if str is NULL or the character is not found.
  */
 
-char *find_char(char *str, char c) {
-
+char *find_char(const char *str, char c) {
+	if (str == NULL) {
+		return NULL;
+	}
+	for (int i = 0; ; i++) {
+		if (str[i] == c) {
+			return &str[i];
+		}
+		if (str[i] == '\0') {
+			return NULL;
+		}
+	}
 
 }
 

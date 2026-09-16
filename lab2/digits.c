@@ -14,7 +14,19 @@
 int repeated_digits(int *numbers, int length) {
     // TODO complete the function according to its description
     // remember to change the return value.
-   return -9;
+    int count = 0;
+    int seen[10] = {0};
+    if (numbers == NULL || length < 1) {
+        return -1;
+    }
+    for (int i = 0; i < length; i++) {
+        int value = numbers[i];
+        seen[value]++;
+        if (seen[value] == 2) {
+            count++;
+        }
+    }
+    return count;
 }
 
 /* 
@@ -34,6 +46,22 @@ int repeated_digits(int *numbers, int length) {
  */
 void leave_repeated_digits(int *numbers, int *length) {
     // TODO complete the function according to its description
+    int write_index = 0;
+    int seen[10] = {0};
+    int kept[10] = {0};
+    for (int i = 0; i < *length; i++) {
+        int value = numbers[i];
+        if (!seen[value]) {
+            seen[value] = 1;
+        } else {
+            if (!kept[value]) {
+                kept[value] = 1;
+                numbers[write_index] = numbers[i];
+                write_index++;                
+            }
+        }
+    }
+    *length = write_index;
 }
 
 
