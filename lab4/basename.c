@@ -20,8 +20,41 @@
  * Remember to run this program as "./basename" since there is a system
  * level program with the same name.
  */
+char *basename_inplace(char *path) {
+    // A missing or empty path has the basename ".".
+    if (path == NULL || path[0] == '\0') {
+        return ".";
+    }
 
+    // Find the terminating null byte, then move backward over trailing slashes.
+    char *end = path;
+    while (*end != '\0') {
+        end++;
+    }
 
+    while (end > path && end[-1] == '/') {
+        end--;
+    }
+
+    // If every character was a slash, normalize the path to "/".
+    if (end == path) {
+        path[0] = '/';
+        path[1] = '\0';
+        return path;
+    }
+
+    // End the path after its last non-slash character.
+    *end = '\0';
+
+    // Walk backward to the character after the final slash.
+    char *base = end;
+    while (base > path && base[-1] != '/') {
+        base--;
+    }
+
+    return base;
+
+}
 
 
 int main(int argc, char **argv) {

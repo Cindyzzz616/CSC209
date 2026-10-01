@@ -12,7 +12,26 @@
     the string "fun" and returns 5.
 */
 
+int truncate(char *s, int n) {
+    int removed = 0;
 
+    for (int i = 0; i < n; i++) {
+        if (s[i] == '\0') {
+            return 0;
+        }
+    }
+
+    for (int i = n; ; i++) {
+        if (s[i] == '\0') {
+            break;
+        } else {
+            s[i] = '\0';
+            removed++;
+        }
+    }
+
+    return removed;
+}
 
 int main(int argc, char **argv) {
     /* Do not change the main function */

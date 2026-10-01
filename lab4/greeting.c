@@ -33,11 +33,34 @@ int main(int argc, char **argv) {
         fprintf(stderr, "Usage: greeting message name\n");
         return 1;
     }
+
     char greeting[20];
     char *name = argv[2];
+    size_t msg_len = strlen(argv[1]);
+    size_t name_len = strlen(name);
+    size_t room = sizeof(greeting) - 1;
 
-    // Your code goes here
+    if (msg_len + 1 + name_len < sizeof(greeting)) {
+        strncpy(greeting, argv[1], msg_len);
+        greeting[msg_len] = '\0';
+        strcat(greeting, " ");
+        strcat(greeting, name);
+    } else {
+        if (msg_len >= room) {
+            strncpy(greeting, argv[1], room);
+            greeting[room] = '\0';
+        } else {
+            size_t name_cap = room - (msg_len + 1);
+            if (name_cap > name_len) {
+                name_cap = name_len;
+            }
 
+            strncpy(greeting, argv[1], msg_len);
+            greeting[msg_len] = '\0';
+            strcat(greeting, " ");
+            strncat(greeting, name, name_cap);
+        }
+    }
 
     printf("%s\n", greeting);
     return 0;
