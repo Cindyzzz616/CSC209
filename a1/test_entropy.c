@@ -66,5 +66,30 @@ int main(void) {
      * that you write will be graded, but you are welcome to add more.
      */
 
+    // my test 1
+    printf("My test 1:\n");
+    printf("NORM: A plain text file has entropy below 5.0\n");
+
+    entropy = compute_entropy("temp_files/plain.txt");
+    if (entropy < 5.0 && entropy >= 0.0) {
+        printf("PASS: entropy is %f for a plain text file, which is less than 5.0\n\n", entropy);
+    } else {
+        printf("FAIL: expected entropy to be less than 5.0 for a plain text file, got %f\n\n", entropy);
+    }
+
+    // my test 2
+    printf("My test 2:\n");
+    printf("EDGE: A file with every value from 0 to 255 represented once\n");
+
+    entropy = compute_entropy("temp_files/every_value.bin");
+    check_result(entropy, 8.0);
+
+    // my test 3
+    printf("My test 3:\n");
+    printf("EDGE: A file with the same number of zeros and ones\n");
+
+    entropy = compute_entropy("temp_files/half_half.bin");
+    check_result(entropy, 1.0);
+
     return 0;
 }

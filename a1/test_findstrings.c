@@ -32,5 +32,34 @@ int main(void) {
      * that you write will be graded, but you are welcome to add more.
      */
 
+    // my test 1
+    printf("My test 1:\n");
+    printf("NORM: file contains both printable and unprintable strings with new line character and null terminator, with min_length 3\n");
+    result = find_strings("temp_files/normal_strings.bin", 3);
+    check_result(result, 4, 3);
+
+    // my test 2
+    printf("My test 2:\n");
+    printf("EDGE: file does not contain printable strings\n");
+    result = find_strings("temp_files/no_printable.bin", 2);
+    check_result(result, 0, 2);
+
+    // my test 3
+    printf("My test 3:\n");
+    printf("EDGE: file only contains a printable run with maximum allowed length\n");
+    result = find_strings("temp_files/max_length.bin", 2);
+    check_result(result, 1, 2);
+
+    // additional tests
+    printf("Additional tests:\n\n");
+
+    printf("ERROR: non-existent file\n");
+    result = find_strings("temp_files/nonexistent.bin", 3);
+    check_result(result, -1, 3);
+
+    printf("EDGE: empty file\n");
+    result = find_strings("test_files/empty.bin", 3);
+    check_result(result, 0, 3);
+
     return 0;
 }

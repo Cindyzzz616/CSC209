@@ -33,12 +33,52 @@ static const unsigned char magic[NUM_TYPES][MAX_LENGTH] = {
 static const int lengths[NUM_TYPES] = {8, 3, 4, 4, 4, 4};
 
 int identify_file_type(const char *filename, char *type_name, int type_name_len) {
-    // Complete this function
-    // Remove the next 3 lines when you start implementing.  They 
-    // are there to silence unused variable compiler warnings.
-    (void)names;
-    (void)magic;
-    (void)lengths;
+    FILE *fp = fopen(filename, "rb");
 
+    if (fp == NULL) {
+        return -1;
+    }
+
+    
+    for (int i = 0; i < NUM_TYPES; i++) {
+        int byte;
+        bool match = true;
+
+        rewind(fp);
+
+        for (int j = 0; j < lengths[i]; j++) {
+            byte = fgetc(fp);
+            if (byte == EOF) {
+                match = false;
+                break;
+            }
+
+            unsigned char b = byte;
+            if (magic[i][j] != b) {
+                match = false;
+                break;
+            }
+        }
+
+        if (match) {
+
+            int pos = 0;
+            if (type_name != NULL && type_name_len > 0) {
+                while(names[i][pos] != '\0' && pos < type_name_len - 1) {
+                    type_name[pos] = names[i][pos];
+                    pos++;
+                }
+                type_name[pos] = '\0';
+            }
+            fclose(fp);
+            return 1;
+        }
+    }
+
+    if (type_name != NULL && type_name_len > 0) {
+        type_name[0] = '\0';
+    }
+    
+    fclose(fp);
     return 0;
 }
