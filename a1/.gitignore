@@ -1,0 +1,18 @@
+# Compiled programs (see Makefile)
+magic
+findstrings
+hexdump
+entropy
+test_magic
+test_findstrings
+test_entropy
+generate
+
+# Object files
+*.o
+
+# Debug symbol directories produced by -g on macOS
+*.dSYM/
+
+# macOS
+.DS_Store
