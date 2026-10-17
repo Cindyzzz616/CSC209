@@ -8,7 +8,15 @@
  * Use fseek to move the file position. Don't read the whole file.
  */
 void read_bitmap_metadata(FILE *image, int *pixel_array_offset, int *width, int *height) {
-    // TODO: Complete this function
+    if (fseek(image, 10, SEEK_SET) != 0 ||
+        fread(pixel_array_offset, sizeof(*pixel_array_offset), 1, image) != 1 ||
+        fseek(image, 18, SEEK_SET) != 0 ||
+        fread(width, sizeof(*width), 1, image) != 1 ||
+        fseek(image, 22, SEEK_SET) != 0 ||
+        fread(height, sizeof(*height), 1, image) != 1) {
+        fprintf(stderr, "Cannot read bitmap metadata\n");
+        exit(EXIT_FAILURE);
+    }
 }
 
 /*
@@ -29,7 +37,45 @@ void read_bitmap_metadata(FILE *image, int *pixel_array_offset, int *width, int 
  * 5. Return the address of the first `struct pixel *` you initialized.
  */
 struct pixel **read_pixel_array(FILE *image, int pixel_array_offset, int width, int height) {
-    // TODO: Complete this function
+    if (pixel_array_offset < 0 || width <= 0 || height <= 0) {
+        fprintf(stderr, "Invalid bitmap dimensions or pixel array offset\n");
+        exit(EXIT_FAILURE);
+    }
+
+    struct pixel **pixel_arrays = malloc((size_t)height * sizeof(*pixel_arrays));
+    if (pixel_arrays == NULL) {
+        fprintf(stderr, "Cannot allocate bitmap rows\n");
+        exit(EXIT_FAILURE);
+    }
+
+    if (fseek(image, pixel_array_offset, SEEK_SET) != 0) {
+        fprintf(stderr, "Cannot seek to bitmap pixel array\n");
+        free(pixel_arrays);
+        exit(EXIT_FAILURE);
+    }
+
+    for (int i = 0; i < height; i++) {
+        pixel_arrays[i] = malloc((size_t)width * sizeof(**pixel_arrays));
+        if (pixel_arrays[i] == NULL) {
+            fprintf(stderr, "Cannot allocate bitmap row\n");
+            for (int j = 0; j < i; j++) {
+                free(pixel_arrays[j]);
+            }
+            free(pixel_arrays);
+            exit(EXIT_FAILURE);
+        }
+
+        if (fread(pixel_arrays[i], sizeof(**pixel_arrays), (size_t)width, image) != (size_t)width) {
+            fprintf(stderr, "Cannot read bitmap pixel data\n");
+            for (int j = 0; j <= i; j++) {
+                free(pixel_arrays[j]);
+            }
+            free(pixel_arrays);
+            exit(EXIT_FAILURE);
+        }
+    }
+
+    return pixel_arrays;
 }
 
 /*
