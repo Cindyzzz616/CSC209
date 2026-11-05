@@ -1,0 +1,15 @@
+# Files created by compiling.
+*.o
+*.dSYM/
+print_ftree
+ftree_save
+ftree_diff
+
+# Test directories created by make_test_dirs.sh, and snapshot files
+# created while testing.
+test_dirs/
+*.snap
+
+# macOS and editor files.
+.DS_Store
+*~
